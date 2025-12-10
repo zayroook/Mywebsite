@@ -1,0 +1,115 @@
+<!--
+ملف: موقع_بسيط.html
+شرح: صفحة HTML واحدة جاهزة يمكنك تعديلها. التعليمات السريعة:
+ - افتح الملف في أي محرر نصوص، احفظه ثم افتح في المتصفح.
+ - لتغييرات سريعة: عدّل النصوص بين علامات <h1>, <p>, وغيرها.
+ - لإضافة صور: استبدل عناصر SVG أو ضع رابط صورة في وسم <img>.
+ - لنشره على الإنترنت بسرعة: استخدم GitHub Pages، Netlify أو Vercel.
+-->
+
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>موقعي البسيط</title>
+  <style>
+    :root{--bg:#0f1724;--card:#0b1220;--accent:#0ea5a4;--muted:#9aa6b2}
+    *{box-sizing:border-box}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,'Helvetica Neue',Arial; background:linear-gradient(180deg,#071028 0%, #0b1220 100%);color:#e6eef6}
+    .container{max-width:980px;margin:32px auto;padding:24px}
+    header{display:flex;justify-content:space-between;align-items:center}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--accent),#06b6d4);display:flex;justify-content:center;align-items:center;font-weight:700}
+    nav a{margin-inline:8px;color:var(--muted);text-decoration:none}
+    .hero{display:grid;grid-template-columns:1fr;gap:18px;align-items:center;margin-top:28px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:20px;border-radius:12px;box-shadow:0 6px 18px rgba(2,6,23,0.6)}
+    h1{margin:0;font-size:28px}
+    p{color:var(--muted);line-height:1.5}
+    .cta{display:inline-block;margin-top:12px;padding:10px 16px;border-radius:10px;background:linear-gradient(90deg,var(--accent),#06b6d4);color:#052025;text-decoration:none;font-weight:600}
+    .features{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px;margin-top:18px}
+    .feature{padding:14px;border-radius:10px;background:rgba(255,255,255,0.02)}
+    footer{margin-top:28px;text-align:center;color:var(--muted);font-size:14px}
+    .columns{display:grid;grid-template-columns:1fr 320px;gap:18px}
+    form label{display:block;font-size:14px;margin-bottom:6px}
+    input,textarea{width:100%;padding:10px;border-radius:8px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit}
+    button{margin-top:8px;padding:10px 14px;border-radius:8px;border:0;background:var(--accent);color:#052025;font-weight:600}
+    @media (max-width:880px){.columns{grid-template-columns:1fr}.hero{grid-template-columns:1fr}}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">م</div>
+        <div>
+          <div style="font-weight:700">اسمي أو اسم موقعك</div>
+          <div style="font-size:13px;color:var(--muted)">وصف قصير - خدمات / مدونة / معرض</div>
+        </div>
+      </div>
+      <nav>
+        <a href="#">الرئيسية</a>
+        <a href="#features">مميزات</a>
+        <a href="#contact">تواصل</a>
+      </nav>
+    </header>
+
+    <section class="hero">
+      <div class="card">
+        <h1>مرحبا بك في موقعي!</h1>
+        <p>هذا موقع بسيط جاهز للاستخدام. يمكنك تغييره ليتناسب مع مشروعك: صفحة تعريفية، معرض أعمال، متجر تجريبي أو مدونة شخصية.</p>
+        <a class="cta" href="#contact">أفتح معي تواصل</a>
+      </div>
+
+      <div class="columns">
+        <div class="card">
+          <h2 id="features">مميزات الموقع</h2>
+          <div class="features">
+            <div class="feature">
+              <h3 style="margin:6px 0">سهل التعديل</h3>
+              <p>كل النصوص داخل الملف قابل للتعديل مباشرة بدون أدوات معقدة.</p>
+            </div>
+            <div class="feature">
+              <h3 style="margin:6px 0">متجاوب</h3>
+              <p>يعمل على شاشات الموبايل والكمبيوتر بشكل جيد.</p>
+            </div>
+            <div class="feature">
+              <h3 style="margin:6px 0">خفيف وسريع</h3>
+              <p>لا يحتاج مكتبات خارجية، صفحة واحدة فقط.</p>
+            </div>
+          </div>
+        </div>
+
+        <aside class="card">
+          <h3>نموذج تواصل</h3>
+          <form id="contact" onsubmit="handleSubmit(event)">
+            <label for="name">الاسم</label>
+            <input id="name" required placeholder="اكتب اسمك" />
+            <label for="email">البريد الإلكتروني</label>
+            <input id="email" type="email" required placeholder="name@example.com" />
+            <label for="message">الرسالة</label>
+            <textarea id="message" rows="4" placeholder="ماذا تريد أن تقول؟"></textarea>
+            <button type="submit">إرسال</button>
+            <div id="notice" style="margin-top:10px;color:var(--muted);font-size:13px"></div>
+          </form>
+        </aside>
+      </div>
+    </section>
+
+    <footer>
+      &copy; <span id="year"></span> جميع الحقوق محفوظة
+    </footer>
+  </div>
+
+  <script>
+    document.getElementById('year').textContent = new Date().getFullYear();
+    function handleSubmit(e){
+      e.preventDefault();
+      const name = document.getElementById('name').value.trim();
+      const notice = document.getElementById('notice');
+      // هذا النموذج تجريبي: يمكنك ربطه بخدمة مثل Formspree أو API خاص بك
+      notice.textContent = 'تم استلام الرسالة من: ' + name + ' (هذا نموذج تجريبي)';
+    }
+  </script>
+</body>
+</html>
